@@ -1,0 +1,198 @@
+= agy-bismuth
+:toc: macro
+:toclevels: 3
+:icons: font
+:source-highlighter: highlight.js
+
+image::docs/assets/AGY-Plugin.png[agy-bismuth Logo,220,align="center"]
+
+[.lead]
+A complete, cross-platform, **zero-runtime-dependency** developer toolkit and plugin bundle for **Google Antigravity CLI (`agy`)** — named after the iridescent, diamagnetic (actual magnetic levitation!) element best known for Pepto-Bismol and hemorrhoid suppositories. Powered by a single compiled Go multi-command binary (`statusline`) featuring an ultra-fast ANSI truecolor statusline, chime indicator, transparent RTK token optimization, post-edit auto-formatting/validation, zero-token context & KV cache guardrails, dual chimes + OS desktop toasts + webhooks, and local session analytics.
+
+image::assets/statusline/hero-montage.jpg[agy-bismuth Statusline Hero Montage,align="center"]
+
+toc::[]
+
+== Features at a Glance
+
+=== Automatic Features (Always-On in Every Repo)
+Once installed into `~/.gemini/config/plugins/agy-bismuth/`, all hooks run through the single compiled Go binary (`scripts/statusline`) across **every workspace** you open with `agy`:
+
+* *Ultra-Fast Go Statusline (`statusline`)*: Sub-15ms compiled ANSI truecolor statusline displaying live chime status (`` enabled, `` disabled, `󱅫` waiting on user), workspace, Git branch, permission mode, model + effort icon, responsive context pill with inferred effective context limit (e.g., `110k/512k` or `1M`), KV cache hit %, and turn tokens/cost.
+* *Transparent RTK Auto-Rewrite (`statusline rtk-rewrite`)*: Automatically rewrites noisy `run_command` calls (`git status`, `git diff`, `go test`, `pytest`, `ls`, etc.) through `rtk` before execution for 60–90% token savings. Fails open if `rtk` is missing or disabled.
+* *Post-Edit Auto-Format & Validator (`statusline post-edit`)*: Runs after `edit_file` / `write_file` for `.json`, `.go`, `.py`, `.tf`/`.tfvars` (OpenTofu/Terraform), and `.ts`/`.tsx`/`.js`/`.jsx`/`.css`/`.html`/`.yaml`/`.yml`.
+* *Zero-Token Context, KV Cache TTL & Spend Guardrails (`statusline context-guard`)*: Emits zero-token inline notices (`metadata.user_markdown`) when context crosses thresholds and clears the chime waiting indicator on your next prompt.
+* *Dual Chimes, OS Desktop Toasts & Webhooks (`statusline notify`)*: Plays distinct chimes for Task Done (`chime.wav`) vs. Waiting-for-Question (`quick-ping.wav`), updates the statusline waiting icon, and fires async webhooks (`ntfy.sh`, Discord, Slack, or generic JSON).
+
+== Bundled Skills & Slash Commands
+
+Because bundled skills in `skills/` are automatically registered as `/commands` globally in `agy`, you can invoke them from **any repo**:
+
+image::assets/statusline/slash-commands-showcase.jpg[Antigravity Slash Commands in Action,align="center"]
+
+[cols="1,2,2", options="header"]
+|===
+| Skill / Slash Command | Invocation | What It Does
+
+| *Insights*
+| `/insights` (or `/insights 7`)
+| Runs the zero-token local Antigravity Insights & Lean 3 M's (Muda/Mura/Muri) Markdown report right in chat.
+
+| *Insights HTML*
+| `/insights-html` (or `/insights-html 7`)
+| Generates an interactive dark-mode HTML analytics dashboard and returns a clickable `file://` link.
+
+| *KV Cache TTL*
+| `/kv-ttl` (or `/kv-ttl save`)
+| Empirically measures per-model KV cache expiration cliffs from local `transcript.jsonl` history and optionally persists high-confidence TTLs.
+
+| *Statusline Manager*
+| `/statusline-manager`
+| Diagnostics, simulated payload testing, and troubleshooting guide for the statusline renderer.
+
+| *Insights Reporter*
+| _(Progressive skill)_
+| General-purpose local telemetry & Lean 3 M's diagnostic skill loaded automatically when analyzing session performance.
+|===
+
+== Responsive Statusline Layouts
+
+The statusline dynamically senses terminal width (`COLUMNS`) and optimizes segment density across three responsive tiers:
+
+=== 1. Full Mode (≥ 115 Columns)
+image::assets/statusline/statusline-full.png[Statusline Full Width]
+
+=== 2. Medium Mode (85–114 Columns)
+image::assets/statusline/statusline-medium.png[Statusline Medium Width]
+
+=== 3. Narrow Mode (< 85 Columns)
+image::assets/statusline/statusline-narrow.png[Statusline Narrow Width]
+
+== Installation & Management
+
+=== Prerequisites
+* *Google Antigravity CLI (`agy`)*
+* *A https://www.nerdfonts.com/[Nerd Font]* configured in your terminal (e.g. JetBrainsMono NF, MesloLGS NF, FiraCode NF) so statusline & chime icons render properly.
+* *https://go.dev/dl/[Go 1.22+]* to build from source — *or* download a pre-built binary from GitHub Releases.
+* _(Optional)_ `rtk` for automatic `run_command` token compression, and `gofmt` / `prettier` / `tofu` / `terraform` for `post-edit` auto-formatting.
+
+=== Standard Antigravity CLI Install (Recommended)
+
+1. *Clone the repository and build the binary:*
+
+[source,bash]
+----
+git clone https://github.com/voltaire-toledo/agy-bismuth.git
+cd agy-bismuth
+
+# macOS / Linux
+go build -ldflags="-s -w" -o ./scripts/statusline ./cmd/statusline
+
+# Windows (PowerShell)
+go build -ldflags="-s -w" -o ./scripts/statusline.exe ./cmd/statusline
+----
+
+_(Using a pre-built binary from GitHub Releases instead of Go? Download the matching binary for your OS/arch, place it at `./scripts/statusline` or `./scripts/statusline.exe`, and run `chmod +x ./scripts/statusline` on macOS/Linux.)_
+
+2. *Install the plugin using the official `agy` CLI:*
+
+[source,bash]
+----
+agy plugin install .
+----
+
+3. *Enable the statusline* by adding `statusLine` to `~/.gemini/antigravity-cli/settings.json` (use your expanded home path):
+
+[source,json]
+----
+{
+  "statusLine": {
+    "type": "command",
+    "command": "/home/<you>/.gemini/config/plugins/agy-bismuth/scripts/statusline"
+  }
+}
+----
+_(On macOS: `/Users/<you>/.gemini/config/plugins/agy-bismuth/scripts/statusline`. On Windows: `C:/Users/<you>/.gemini/config/plugins/agy-bismuth/scripts/statusline.exe`.)_
+
+4. *Restart any active Antigravity CLI sessions* so `agy` loads the new hooks, slash commands, and statusline.
+
+_(Customize chimes, webhooks, guardrails, and colors anytime in `~/.gemini/config/plugins/agy-bismuth/scripts/config.json`, or regenerate a fresh template with `./scripts/statusline --gen-config`.)_
+
+=== Optional: Taskfile Shortcuts
+This repository includes a `Taskfile.yml` with convenience tasks (`task build`, `task install`, `task test`, `task validate`, `task health`, `task chimes`, `task insights`, `task ttl:detect`).
+
+*Prerequisite:* https://taskfile.dev/[Task (`go-task`)].
+
+[source,bash]
+----
+task --list
+task install
+----
+
+=== Optional: Standalone Installer (macOS / Linux)
+Requires `go` and `python3`:
+
+[source,bash]
+----
+./installers/install.sh
+----
+
+== Single Go Binary CLI Reference
+
+All plugin capabilities are built into the single compiled binary (`scripts/statusline` / `scripts/statusline.exe`):
+
+[source,pwsh]
+----
+# Version, help, and boilerplate configuration generator
+./scripts/statusline --version
+./scripts/statusline --help
+./scripts/statusline --gen-config [path] [--force]
+
+# Hook & utility subcommands
+./scripts/statusline rtk-rewrite --status      # --on | --off | --test "git status"
+./scripts/statusline post-edit --status        # --on | --off | --check path/to/file.json
+./scripts/statusline context-guard --status    # --on | --off | --detect-ttl [--json]
+./scripts/statusline notify --status           # --on | --off | --desktop-on | --desktop-off | --test [done|question]
+./scripts/statusline insights --days 7 --format md
+./scripts/statusline configure-chime --status
+./scripts/statusline health
+----
+
+== Architecture
+
+[source,text]
+----
+agy-bismuth/
+├── plugin.json                        # Plugin manifest
+├── hooks.json                         # PreToolUse, PostToolUse, PreInvocation & Stop hooks (Go binary)
+├── go.mod                             # Zero-dependency Go module
+├── Taskfile.yml                       # Optional interactive build, install, dev-link, test & health menu
+├── .github/workflows/
+│   ├── ci.yml                         # Cross-platform CI (Windows/macOS/Linux) running Go CLI tests
+│   └── release.yml                    # Cross-compiled GitHub Release artifacts
+├── cmd/statusline/                    # Single multi-command Go binary (1 file per purpose)
+│   ├── main.go                        # CLI router
+│   ├── statusline.go                  # ANSI truecolor statusline & chime indicator
+│   ├── help.go                        # CLI help output
+│   ├── config_gen.go                  # --gen-config boilerplate generator
+│   ├── rtk_rewrite.go                 # RTK PreToolUse rewriter
+│   ├── post_edit_check.go             # PostToolUse formatter & validator
+│   ├── context_guard.go               # PreInvocation guardrails & chime state reset
+│   ├── notify_done.go                 # Dual chimes, webhooks & chime waiting state
+│   ├── insights.go                    # Local transcript analytics (md/html/json)
+│   ├── configure_chime.go             # Chime configurator
+│   ├── health_check.go                # Plugin health check
+│   ├── cli_test.go                    # Exhaustive end-to-end CLI permutation tests
+│   └── main_test.go                   # Unit & parity tests
+├── skills/                            # Bundled skills & /slash commands
+└── assets/                            # Chime WAVs & statusline/slash-command visuals
+----
+
+== Running Tests & CI
+
+[source,pwsh]
+----
+go test -v ./cmd/statusline   # Runs all unit, parity, and exhaustive CLI permutation tests
+task test                     # Runs full test suite
+task health                   # Runs full installed-plugin health check
+----

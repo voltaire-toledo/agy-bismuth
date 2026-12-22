@@ -1,0 +1,64 @@
+{
+  "rtk-auto-rewrite": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "scripts\\statusline.exe rtk-rewrite || ./scripts/statusline rtk-rewrite",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "post-edit-validator": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "scripts\\statusline.exe post-edit || ./scripts/statusline post-edit",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "context-guardrails": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "scripts\\statusline.exe context-guard || ./scripts/statusline context-guard",
+        "timeout": 5
+      }
+    ]
+  },
+  "turn-notifier": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "ask_question|request_user_input",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "scripts\\statusline.exe notify || ./scripts/statusline notify",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "scripts\\statusline.exe notify || ./scripts/statusline notify",
+        "timeout": 5
+      }
+    ]
+  }
+}

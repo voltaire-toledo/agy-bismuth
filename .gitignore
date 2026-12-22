@@ -22,3 +22,7 @@ coverage/
 .cache/
 *.log
 *.tmp
+
+# Compiled Go binaries
+scripts/statusline
+scripts/statusline.exe

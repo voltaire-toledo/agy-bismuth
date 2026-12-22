@@ -1,0 +1,11 @@
+{
+  "name": "agy-bismuth",
+  "displayName": "agy-bismuth",
+  "version": "0.1.0",
+  "description": "Developer toolkit for Google Antigravity CLI, featuring a high-speed Go statusline, skills, and lifecycle hooks.",
+  "author": "Voltaire Toledo",
+  "license": "MIT",
+  "logo": "docs/assets/AGY-Plugin.png",
+  "homepage": "https://github.com/voltaire-toledo/agy-bismuth",
+  "repository": "https://github.com/voltaire-toledo/agy-bismuth"
+}

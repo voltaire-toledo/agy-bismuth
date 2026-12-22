@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: true
+
+      - name: Build Go Binary
+        run: |
+          go build -ldflags="-s -w -X main.version=ci" -o ./scripts/statusline${{ runner.os == 'Windows' && '.exe' || '' }} ./cmd/statusline
+
+      - name: Run Exhaustive Go CLI & Unit Tests
+        run: go test -v -race ./cmd/statusline
+
+      - name: Smoke Test CLI Flags & Subcommands (Bash)
+        shell: bash
+        run: |
+          BIN="./scripts/statusline${{ runner.os == 'Windows' && '.exe' || '' }}"
+          "$BIN" --version
+          "$BIN" --help
+          "$BIN" health
+          "$BIN" rtk-rewrite --status
+          "$BIN" post-edit --status
+          "$BIN" context-guard --status
+          "$BIN" notify --status
+
+      - name: Smoke Test Hook Command Form in Windows cmd.exe
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          scripts\statusline.exe --version
+          scripts\statusline.exe rtk-rewrite --status
+          scripts\statusline.exe notify --status

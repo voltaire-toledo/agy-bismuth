@@ -1,0 +1,57 @@
+version: '3'
+
+vars:
+  PLUGIN_NAME: agy-bismuth
+  BIN_EXT: '{{if eq OS "windows"}}.exe{{end}}'
+  BIN_PATH: './scripts/statusline{{.BIN_EXT}}'
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  build:
+    desc: Build the Go statusline binary into ./scripts/
+    cmds:
+      - go build -ldflags="-s -w" -o {{.BIN_PATH}} ./cmd/statusline
+
+  test:
+    desc: Run all Go unit and CLI tests
+    cmds:
+      - go test -v ./cmd/statusline
+
+  validate:
+    desc: Validate plugin manifest, skills, and hooks with agy CLI
+    cmds:
+      - agy plugin validate . --strict
+
+  install:
+    desc: Build the binary and install the plugin via agy CLI
+    deps: [build]
+    cmds:
+      - agy plugin install .
+
+  health:
+    desc: Run the plugin health check
+    deps: [build]
+    cmds:
+      - '{{.BIN_PATH}} health'
+
+  chimes:
+    desc: Configure chimes and notifications interactively
+    deps: [build]
+    cmds:
+      - '{{.BIN_PATH}} configure-chime'
+
+  insights:
+    desc: Generate local Antigravity insights (DAYS=7 FORMAT=md|html|json OUT=path)
+    deps: [build]
+    cmds:
+      - '{{.BIN_PATH}} insights --days {{.DAYS | default "7"}} --format {{.FORMAT | default "md"}}{{if .OUT}} --out "{{.OUT}}"{{end}}'
+
+  ttl:detect:
+    desc: Empirically measure per-model KV cache expiration TTLs
+    deps: [build]
+    cmds:
+      - '{{.BIN_PATH}} context-guard --detect-ttl'

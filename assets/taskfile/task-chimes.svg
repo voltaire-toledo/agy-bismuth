@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 438" width="860" height="438">
+  <defs><style>
+    text { font-family: 'JetBrainsMono Nerd Font', 'Menlo', 'SF Mono', monospace; font-size: 13px; white-space: pre; }
+  </style></defs>
+  <rect width="100%" height="100%" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <path d="M 10 0 H 850 Q 860 0 860 10 V 38 H 0 V 10 Q 0 0 10 0 Z" fill="#1e293b"/>
+  <circle cx="20" cy="19" r="5.5" fill="#ef4444"/>
+  <circle cx="38" cy="19" r="5.5" fill="#f59e0b"/>
+  <circle cx="56" cy="19" r="5.5" fill="#22c55e"/>
+  <text x="430" y="23" text-anchor="middle" fill="#94a3b8" font-size="12px">task chime:config — Chimes &amp; Notifications (Option 3)</text>
+  <text x="22" y="56" xml:space="preserve"><tspan fill="#22d3ee" font-weight="bold">=== VT Antigravity Chime &amp; Notification Configurator ===</tspan></text>
+  <text x="22" y="76" xml:space="preserve"><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" opacity="0.65">Audio Chimes:</tspan><tspan fill="#e2e8f0">         </tspan><tspan fill="#34d399" font-weight="bold">ON</tspan></text>
+  <text x="22" y="96" xml:space="preserve"><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" opacity="0.65">Task Done Chime:</tspan><tspan fill="#e2e8f0">      </tspan><tspan fill="#e2e8f0" font-weight="bold">assets/sounds/chime.wav</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#34d399" font-weight="bold">[OK]</tspan></text>
+  <text x="22" y="116" xml:space="preserve"><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" opacity="0.65">Waiting for Question:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" font-weight="bold">assets/sounds/quick-ping.wav</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#34d399" font-weight="bold">[OK]</tspan></text>
+  <text x="22" y="136" xml:space="preserve"><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" opacity="0.65">OS Desktop Toasts:</tspan><tspan fill="#e2e8f0">    </tspan><tspan fill="#34d399" font-weight="bold">ON</tspan></text>
+  <text x="22" y="156" xml:space="preserve"><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" opacity="0.65">Webhook Alerts:</tspan><tspan fill="#e2e8f0">       </tspan><tspan fill="#e2e8f0" opacity="0.65">OFF</tspan></text>
+  <text x="22" y="176" xml:space="preserve"><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" opacity="0.65">Config File:</tspan><tspan fill="#e2e8f0">          ~/QODE/antigravity-plugin.vth-mix/scripts/config.json</tspan></text>
+  <text x="22" y="216" xml:space="preserve"><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" font-weight="bold">Actions:</tspan></text>
+  <text x="22" y="236" xml:space="preserve"><tspan fill="#e2e8f0">   </tspan><tspan fill="#34d399" font-weight="bold">[1]</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" font-weight="bold">Set Task Done Chime</tspan><tspan fill="#e2e8f0">             </tspan><tspan fill="#e2e8f0" opacity="0.65">→ Plays when agent finishes its task</tspan></text>
+  <text x="22" y="256" xml:space="preserve"><tspan fill="#e2e8f0">   </tspan><tspan fill="#34d399" font-weight="bold">[2]</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" font-weight="bold">Set Waiting-for-Question Chime</tspan><tspan fill="#e2e8f0">  </tspan><tspan fill="#e2e8f0" opacity="0.65">→ Plays when agent asks you a question</tspan></text>
+  <text x="22" y="276" xml:space="preserve"><tspan fill="#e2e8f0">   </tspan><tspan fill="#34d399" font-weight="bold">[3]</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" font-weight="bold">Preview Task Done Chime &amp; Toast</tspan></text>
+  <text x="22" y="296" xml:space="preserve"><tspan fill="#e2e8f0">   </tspan><tspan fill="#34d399" font-weight="bold">[4]</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" font-weight="bold">Preview Question Chime &amp; Toast</tspan></text>
+  <text x="22" y="316" xml:space="preserve"><tspan fill="#e2e8f0">   </tspan><tspan fill="#34d399" font-weight="bold">[5]</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" font-weight="bold">Disable Audio Chimes</tspan></text>
+  <text x="22" y="336" xml:space="preserve"><tspan fill="#e2e8f0">   </tspan><tspan fill="#34d399" font-weight="bold">[6]</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" font-weight="bold">Disable OS Desktop Toasts</tspan></text>
+  <text x="22" y="356" xml:space="preserve"><tspan fill="#e2e8f0">   </tspan><tspan fill="#34d399" font-weight="bold">[7]</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" font-weight="bold">Configure Webhook Alerts</tspan><tspan fill="#e2e8f0">        </tspan><tspan fill="#e2e8f0" opacity="0.65">→ ntfy.sh / Discord / Slack / JSON</tspan></text>
+  <text x="22" y="376" xml:space="preserve"><tspan fill="#e2e8f0">   </tspan><tspan fill="#34d399" font-weight="bold">[q]</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0" opacity="0.65">Save &amp; Exit</tspan></text>
+  <text x="22" y="416" xml:space="preserve"><tspan fill="#e2e8f0"> </tspan><tspan fill="#22d3ee" font-weight="bold">Select an option [1-7, q]:</tspan></text>
+</svg>
